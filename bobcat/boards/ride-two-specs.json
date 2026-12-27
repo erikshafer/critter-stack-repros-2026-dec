@@ -1,0 +1,73 @@
+{
+  "title": "Rides",
+  "slices": [
+    {
+      "title": "Request a ride",
+      "sliceType": "STATE_CHANGE",
+      "index": 0,
+      "commands": [
+        {
+          "id": "RequestRide",
+          "title": "RequestRide",
+          "type": "COMMAND",
+          "fields": [{"name": "rideId", "type": "UUID", "idAttribute": true}, {"name": "zone", "type": "String"}, {"name": "address", "type": "String"}]
+        }
+      ],
+      "events": [
+        {
+          "id": "RideRequested",
+          "title": "RideRequested",
+          "type": "EVENT",
+          "fields": [{"name": "rideId", "type": "UUID", "idAttribute": true}, {"name": "zone", "type": "String"}, {"name": "address", "type": "String"}]
+        }
+      ],
+      "readmodels": [],
+      "screens": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "title": "Requests a ride",
+          "given": [],
+          "when": [
+            {
+              "title": "RequestRide",
+              "type": "SPEC_COMMAND",
+              "linkedId": "RequestRide",
+              "fields": [
+                { "name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1" },
+                { "name": "zone", "example": "Harbour" },
+                { "name": "address", "example": "1 Quay Street" }
+              ]
+            }
+          ],
+          "then": [
+            {
+              "title": "RideRequested",
+              "type": "SPEC_EVENT",
+              "linkedId": "RideRequested",
+              "fields": [
+                { "name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1" },
+                { "name": "zone", "example": "Harbour" },
+                { "name": "address", "example": "1 Quay Street" }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Refuses a ride with no address",
+          "given": [{"title": "CabCommissioned", "type": "SPEC_EVENT", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}],
+          "when": [
+            {
+              "title": "RequestRide",
+              "type": "SPEC_COMMAND",
+              "linkedId": "RequestRide",
+              "fields": [{"name": "rideId", "example": "01a2dfb6-5c00-7000-8000-0000000000a1"}, {"name": "zone", "example": "Harbour"}, {"name": "address", "example": ""}]
+            }
+          ],
+          "then": [{"title": "A ride needs an address", "type": "SPEC_ERROR"}]
+        }
+      ]
+    }
+  ]
+}

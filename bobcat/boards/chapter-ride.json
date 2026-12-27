@@ -1,0 +1,38 @@
+{
+  "context": "Shop",
+  "slices": [
+    {
+      "title": "Request a ride",
+      "chapter": "Ride",
+      "sliceType": "STATE_CHANGE",
+      "description": "Request a ride.",
+      "aggregates": ["Ride"],
+      "commands": [{"id": "RequestRide", "title": "RequestRide", "type": "COMMAND", "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]}],
+      "events": [
+        {
+          "id": "RideRequested",
+          "title": "RideRequested",
+          "type": "EVENT",
+          "aggregate": "Ride",
+          "fields": [{"name": "rideId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]
+        }
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Request a ride",
+          "given": [],
+          "when": [{"title": "RequestRide", "type": "SPEC_COMMAND", "linkedId": "RequestRide", "fields": [{"name": "rideId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}],
+          "then": [
+            {
+              "title": "RideRequested",
+              "type": "SPEC_EVENT",
+              "linkedId": "RideRequested",
+              "fields": [{"name": "rideId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

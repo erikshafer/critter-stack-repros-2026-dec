@@ -1,0 +1,55 @@
+{
+  "context": "Repro",
+  "slices": [
+    {
+      "title": "StartShift",
+      "chapter": "Shifts",
+      "sliceType": "STATE_CHANGE",
+      "aggregates": ["Cab"],
+      "commands": [{"id": "StartShift", "title": "StartShift", "type": "COMMAND", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]}],
+      "events": [
+        {
+          "id": "ShiftStarted",
+          "title": "ShiftStarted",
+          "type": "EVENT",
+          "aggregate": "Cab",
+          "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]
+        }
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Starts the next shift",
+          "given": [
+            {
+              "title": "ShiftEnded",
+              "type": "SPEC_EVENT",
+              "linkedId": "ShiftEnded",
+              "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000001"}, {"name": "takings", "example": "120"}]
+            }
+          ],
+          "when": [{"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000001"}]}],
+          "then": [{"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000001"}]}]
+        }
+      ]
+    },
+    {
+      "title": "EndShift",
+      "chapter": "Shifts",
+      "sliceType": "STATE_CHANGE",
+      "aggregates": ["Cab"],
+      "commands": [{"id": "EndShift", "title": "EndShift", "type": "COMMAND", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]}],
+      "events": [
+        {
+          "id": "ShiftEnded",
+          "title": "ShiftEnded",
+          "type": "EVENT",
+          "aggregate": "Cab",
+          "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}, {"name": "takings", "type": "Decimal", "cardinality": "Single"}]
+        }
+      ],
+      "readmodels": [],
+      "specifications": []
+    }
+  ]
+}

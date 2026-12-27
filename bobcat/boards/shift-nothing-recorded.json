@@ -1,0 +1,37 @@
+{
+  "context": "Shop",
+  "slices": [
+    {
+      "title": "Start a shift",
+      "chapter": "Shift",
+      "sliceType": "STATE_CHANGE",
+      "description": "Start a shift.",
+      "aggregates": ["Cab"],
+      "commands": [{"id": "StartShift", "title": "StartShift", "type": "COMMAND", "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]}],
+      "events": [
+        {
+          "id": "ShiftStarted",
+          "title": "ShiftStarted",
+          "type": "EVENT",
+          "aggregate": "Cab",
+          "fields": [{"name": "cabId", "type": "UUID", "cardinality": "Single", "idAttribute": true}]
+        }
+      ],
+      "readmodels": [],
+      "specifications": [
+        {
+          "title": "Start a shift",
+          "given": [],
+          "when": [{"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}],
+          "then": [{"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}]
+        },
+        {
+          "title": "A second start records nothing",
+          "given": [{"title": "ShiftStarted", "type": "SPEC_EVENT", "linkedId": "ShiftStarted", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}],
+          "when": [{"title": "StartShift", "type": "SPEC_COMMAND", "linkedId": "StartShift", "fields": [{"name": "cabId", "example": "01a2d07a-3680-7000-8000-000000000c12"}]}],
+          "then": []
+        }
+      ]
+    }
+  ]
+}

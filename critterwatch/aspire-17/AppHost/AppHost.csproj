@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- An Aspire 17 AppHost: the plain SDK, since Aspire.AppHost.Sdk and its generated Projects types are obsolete -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);$(Way)</DefineConstants>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+    <PackageReference Include="CritterWatch.Aspire" />
+    <ProjectReference Include="../Web/Web.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>
