@@ -97,13 +97,16 @@ public static class Check
 public sealed class Warnings : ILoggerProvider, ILogger
 {
     public ConcurrentQueue<string> Lines { get; } = new();
+    public ConcurrentQueue<Exception> Exceptions { get; } = new();
     public ILogger CreateLogger(string categoryName) => this;
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
     public bool IsEnabled(LogLevel level) => level >= LogLevel.Warning;
 
     public void Log<TState>(LogLevel level, EventId id, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
     {
-        if (IsEnabled(level)) Lines.Enqueue(formatter(state, exception));
+        if (!IsEnabled(level)) return;
+        Lines.Enqueue(formatter(state, exception));
+        if (exception != null) Exceptions.Enqueue(exception);
     }
 
     public void Dispose()

@@ -9,6 +9,10 @@ service Greeter {
   rpc Part (Goodbye) returns (Greeting);
 }
 
+service Lobby {
+  rpc Watch (Hello) returns (stream Greeting);
+}
+
 message Hello {
   string name = 1;
 }

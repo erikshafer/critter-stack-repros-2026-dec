@@ -4,7 +4,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <WolverineVersion Condition="'$(WolverineVersion)' == ''">7.4.3</WolverineVersion>
     <MartenVersion Condition="'$(MartenVersion)' == ''">10.7.0</MartenVersion>
-    <JasperFxVersion Condition="'$(JasperFxVersion)' == ''">3.38.2</JasperFxVersion>
+    <JasperFxVersion Condition="'$(JasperFxVersion)' == ''">3.40.0</JasperFxVersion>
     <BobcatVersion Condition="'$(BobcatVersion)' == ''">1.5.2</BobcatVersion>
     <CritterWatchVersion Condition="'$(CritterWatchVersion)' == ''">2.2.0</CritterWatchVersion>
     <AspireVersion Condition="'$(AspireVersion)' == ''">17.0.2</AspireVersion>

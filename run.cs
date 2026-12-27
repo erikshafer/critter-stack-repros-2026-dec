@@ -29,7 +29,7 @@ for (var i = 0; i < args.Length; i++)
     }
 }
 
-string[] folders = ["wolverine", "wolverine/proto-contracts", "jasperfx", "bobcat", "critterwatch"];
+string[] folders = ["wolverine", "wolverine/proto-contracts", "marten", "jasperfx", "bobcat", "critterwatch"];
 var repros = folders.SelectMany(x => Directory.GetFiles(Path.Combine(root, x), "*.cs").Order())
     .Select(x => Path.GetRelativePath(root, x).Replace('\\', '/')[..^3])
     .Where(x => names.Count == 0 || names.Any(x.Contains)).ToArray();
