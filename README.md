@@ -6,7 +6,7 @@
 - **Each has a comparison beside the fault**: the same thing without its cause, which works today. If a comparison fails, the program ends with 2: then the repro is broken, and says nothing about the fault.
 - **Last run on 2026-12-27**: all 34 show their fault on the newest releases. The 26 for Wolverine and JasperFx show it on Wolverine's main branch as well, at [`948bbeb`](https://github.com/JasperFx/wolverine/commit/948bbeb).
 
-None of these has an issue yet. When one gets an issue, its row links it.
+Most of these have no issue yet. When one gets an issue, its row links it.
 
 ## What you need
 
@@ -50,7 +50,7 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 
 | Program | Today | It should |
 |---|---|---|
-| [two-reminders](wolverine/two-reminders.cs) 🐘 | An actor's handler that changes two reminders always fails on Marten, with PostgreSQL's 42601 | save both |
+| [two-reminders](wolverine/two-reminders.cs) 🐘 | An actor's handler that changes two reminders always fails on Marten, with PostgreSQL's 42601 ([wolverine#7017](https://github.com/JasperFx/wolverine/issues/7017)) | save both |
 | [overtaken-messages](wolverine/overtaken-messages.cs) 🐘 | After a slot moves to another node, new messages are handled before those that wait in its queue: 567 of 1,501 out of order | keep a group's order |
 | [ejected-while-draining](wolverine/ejected-while-draining.cs) 🐘 | A node that stops cleanly is ejected as stale while a handler still drains, and another node runs the same message beside it | run it once |
 | [cascaded-message-discarded](wolverine/cascaded-message-discarded.cs) 🐘 | PostgreSQL is away for some seconds as a handler ends: the message it returned is dropped, and the one that caused it is marked Handled | handle it later, or keep a dead letter |
@@ -76,7 +76,7 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 | [two-validates](wolverine/proto-contracts/two-validates.cs) | With two of them, one for each request type, the host does not start: CS0128 in the generated code. The same cause | start |
 | [validate-on-a-service](wolverine/proto-contracts/validate-on-a-service.cs) | A `Validate` on a service class written by hand is never called | run, or refuse or warn at the start |
 | [stub-override](wolverine/proto-contracts/stub-override.cs) | A stub's own override of a call is replaced by a generated one | run, or refuse or warn at the start |
-| [correlation-id](wolverine/proto-contracts/correlation-id.cs) | A typed client sends one correlation id with every call, and not the calling message's | send the message's, as a code-first client does |
+| [correlation-id](wolverine/proto-contracts/correlation-id.cs) | A typed client sends one correlation id with every call, and not the calling message's ([wolverine#7016](https://github.com/JasperFx/wolverine/issues/7016)) | send the message's, as a code-first client does |
 | [generated-class-as-message](wolverine/proto-contracts/generated-class-as-message.cs) | A generated class sent as a message with the default serializer loses its lists and gets the wrong side of a `oneof`, without an error | arrive whole, or fail |
 | [empty-message](wolverine/proto-contracts/empty-message.cs) | With `UseProtobufSerialization()`, a message whose fields all have their default value is not received | receive it |
 
