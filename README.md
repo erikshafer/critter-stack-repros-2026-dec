@@ -56,7 +56,7 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 | [cascaded-message-discarded](wolverine/cascaded-message-discarded.cs) 🐘 | PostgreSQL is away for some seconds as a handler ends: the message it returned is dropped, and the one that caused it is marked Handled | handle it later, or keep a dead letter |
 | [actor-retry-shadows](wolverine/actor-retry-shadows.cs) 🐘 | An actor's built-in single retry comes before the application's own rule for `ConcurrencyException`, so a second conflict is a dead letter ([wolverine#7023](https://github.com/JasperFx/wolverine/issues/7023)) | go on to the application's rule |
 | [inner-exceptions](wolverine/inner-exceptions.cs) | `OnInnerException<T>()` and `OrInner<T>()` look only at the first failure in an `AggregateException` | match any of them, as their documentation says |
-| [ready-before-actors](wolverine/ready-before-actors.cs) 🐘 | The health checks say Healthy after 0.1 s, and a sharded actor takes its first message after 14.5 s | not be ready before that |
+| [ready-before-actors](wolverine/ready-before-actors.cs) 🐘 | The health checks say Healthy after 0.1 s, and a sharded actor takes its first message after 14.5 s ([wolverine#7027](https://github.com/JasperFx/wolverine/issues/7027)) | not be ready before that |
 | [validate-after-commit](wolverine/validate-after-commit.cs) 🐘 | On an event-sourced saga or actor, an instance `Validate` runs after the events are saved. On the message that starts one, it is called on null ([wolverine#7022](https://github.com/JasperFx/wolverine/issues/7022)) | run before the handler |
 | [finally-drops-messages](wolverine/finally-drops-messages.cs) | The messages that a middleware's `Before` returns are dropped when it also has a `Finally` | send them |
 | [location-on-conflict](wolverine/location-on-conflict.cs) 🐘 | When `OnCommitFailed` answers 409, the answer keeps the `Location` of a thing that was not saved, with `CreationResponse` and `AcceptResponse` | leave it out |
@@ -72,13 +72,13 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 
 | Program | Today | It should |
 |---|---|---|
-| [one-validate](wolverine/proto-contracts/one-validate.cs) | A `Validate` in a proto-first stub also runs in front of the stub's other calls, on a blank request, and refuses them | run for its own request type |
-| [two-validates](wolverine/proto-contracts/two-validates.cs) | With two of them, one for each request type, the host does not start: CS0128 in the generated code. The same cause | start |
-| [validate-on-a-service](wolverine/proto-contracts/validate-on-a-service.cs) | A `Validate` on a service class written by hand is never called | run, or refuse or warn at the start |
-| [stub-override](wolverine/proto-contracts/stub-override.cs) | A stub's own override of a call is replaced by a generated one | run, or refuse or warn at the start |
+| [one-validate](wolverine/proto-contracts/one-validate.cs) | A `Validate` in a proto-first stub also runs in front of the stub's other calls, on a blank request, and refuses them ([wolverine#7028](https://github.com/JasperFx/wolverine/issues/7028)) | run for its own request type |
+| [two-validates](wolverine/proto-contracts/two-validates.cs) | With two of them, one for each request type, the host does not start: CS0128 in the generated code. The same cause ([wolverine#7028](https://github.com/JasperFx/wolverine/issues/7028)) | start |
+| [validate-on-a-service](wolverine/proto-contracts/validate-on-a-service.cs) | A `Validate` on a service class written by hand is never called ([wolverine#7030](https://github.com/JasperFx/wolverine/issues/7030)) | run, or refuse or warn at the start |
+| [stub-override](wolverine/proto-contracts/stub-override.cs) | A stub's own override of a call is replaced by a generated one ([wolverine#7029](https://github.com/JasperFx/wolverine/issues/7029)) | run, or refuse or warn at the start |
 | [correlation-id](wolverine/proto-contracts/correlation-id.cs) | A typed client sends one correlation id with every call, and not the calling message's ([wolverine#7016](https://github.com/JasperFx/wolverine/issues/7016)) | send the message's, as a code-first client does |
 | [generated-class-as-message](wolverine/proto-contracts/generated-class-as-message.cs) | A generated class sent as a message with the default serializer loses its lists and gets the wrong side of a `oneof`, without an error ([wolverine#7026](https://github.com/JasperFx/wolverine/issues/7026)) | arrive whole, or fail |
-| [empty-message](wolverine/proto-contracts/empty-message.cs) | With `UseProtobufSerialization()`, a message whose fields all have their default value is not received | receive it |
+| [empty-message](wolverine/proto-contracts/empty-message.cs) | With `UseProtobufSerialization()`, a message whose fields all have their default value is not received ([wolverine#7031](https://github.com/JasperFx/wolverine/issues/7031)) | receive it |
 
 ## JasperFx
 
