@@ -84,8 +84,8 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 
 | Program | Today | It should |
 |---|---|---|
-| [exit-code-with-urls](jasperfx/exit-code-with-urls.cs) | A host that fails to start ends with 0 when `--urls` is among its arguments | end with another code |
-| [concurrent-writer-event](jasperfx/concurrent-writer-event.cs) | *A gap.* The Event Model's `SpecificationBody` has no place for an event that another writer saves while the act runs, though Bobcat can run such a spec | have one |
+| [exit-code-with-urls](jasperfx/exit-code-with-urls.cs) | A host that fails to start ends with 0 when `--urls` is among its arguments ([jasperfx#1546](https://github.com/JasperFx/jasperfx/issues/1546)) | end with another code |
+| [concurrent-writer-event](jasperfx/concurrent-writer-event.cs) | *A gap.* The Event Model's `SpecificationBody` has no place for an event that another writer saves while the act runs, though Bobcat can run such a spec ([jasperfx#1547](https://github.com/JasperFx/jasperfx/issues/1547)) | have one |
 
 ## Bobcat
 
@@ -94,10 +94,10 @@ All five are about `critterstack import-event-model`. Their boards are in [`bobc
 | Program | Today | It should |
 |---|---|---|
 | [declared-fields-lost](bobcat/declared-fields-lost.cs) | An example in an earlier slice overrides the fields that a later slice declares: the identity is lost and the type is guessed ([bobcat#1021](https://github.com/JasperFx/bobcat/issues/1021)) | use the declaration |
-| [empty-example-dropped](bobcat/empty-example-dropped.cs) | An example value that is empty is left out | keep it, or say so |
-| [nothing-recorded](bobcat/nothing-recorded.cs) | A spec that expects nothing to be recorded is written without an outcome | write what it expects, or say so |
-| [new-spec-left-out](bobcat/new-spec-left-out.cs) | A second import leaves out a new spec of a slice that was there before, and counts it | add it, or say so |
-| [second-chapter-removes-first](bobcat/second-chapter-removes-first.cs) | With a board file for each chapter, importing the second advises to delete the first one's slices | say nothing of chapters that the file doesn't have |
+| [empty-example-dropped](bobcat/empty-example-dropped.cs) | An example value that is empty is left out ([bobcat#1022](https://github.com/JasperFx/bobcat/issues/1022)) | keep it, or say so |
+| [nothing-recorded](bobcat/nothing-recorded.cs) | A spec that expects nothing to be recorded is written without an outcome ([bobcat#1023](https://github.com/JasperFx/bobcat/issues/1023)) | write what it expects, or say so |
+| [new-spec-left-out](bobcat/new-spec-left-out.cs) | A second import leaves out a new spec of a slice that was there before, and counts it ([bobcat#1024](https://github.com/JasperFx/bobcat/issues/1024)) | add it, or say so |
+| [second-chapter-removes-first](bobcat/second-chapter-removes-first.cs) | With a board file for each chapter, importing the second advises to delete the first one's slices ([bobcat#1025](https://github.com/JasperFx/bobcat/issues/1025)) | say nothing of chapters that the file doesn't have |
 
 ## CritterWatch
 
