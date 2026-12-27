@@ -6,7 +6,7 @@
 - **Each has a comparison beside the fault**: the same thing without its cause, which works today. If a comparison fails, the program ends with 2: then the repro is broken, and says nothing about the fault.
 - **Last run on 2026-12-27**: all 34 show their fault on the newest releases. The 26 for Wolverine and JasperFx show it on Wolverine's main branch as well, at [`948bbeb`](https://github.com/JasperFx/wolverine/commit/948bbeb).
 
-Most of these have no issue yet. When one gets an issue, its row links it.
+Some of these have no issue yet. When one gets an issue, its row links it.
 
 ## What you need
 
@@ -53,20 +53,20 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 | [two-reminders](wolverine/two-reminders.cs) 🐘 | An actor's handler that changes two reminders always fails on Marten, with PostgreSQL's 42601 ([wolverine#7017](https://github.com/JasperFx/wolverine/issues/7017)) | save both |
 | [overtaken-messages](wolverine/overtaken-messages.cs) 🐘 | After a slot moves to another node, new messages are handled before those that wait in its queue: 567 of 1,501 out of order ([wolverine#7020](https://github.com/JasperFx/wolverine/issues/7020)) | keep a group's order |
 | [ejected-while-draining](wolverine/ejected-while-draining.cs) 🐘 | A node that stops cleanly is ejected as stale while a handler still drains, and another node runs the same message beside it ([wolverine#7021](https://github.com/JasperFx/wolverine/issues/7021)) | run it once |
-| [cascaded-message-discarded](wolverine/cascaded-message-discarded.cs) 🐘 | PostgreSQL is away for some seconds as a handler ends: the message it returned is dropped, and the one that caused it is marked Handled | handle it later, or keep a dead letter |
+| [cascaded-message-discarded](wolverine/cascaded-message-discarded.cs) 🐘 | PostgreSQL is away for some seconds as a handler ends: the message it returned is dropped, and the one that caused it is marked Handled. This is Wolverine's documented default, so it has no issue | nothing: `opts.Durability.PersistOutgoingMessagesBeforeCompletion = true` keeps a dead letter |
 | [actor-retry-shadows](wolverine/actor-retry-shadows.cs) 🐘 | An actor's built-in single retry comes before the application's own rule for `ConcurrencyException`, so a second conflict is a dead letter ([wolverine#7023](https://github.com/JasperFx/wolverine/issues/7023)) | go on to the application's rule |
 | [inner-exceptions](wolverine/inner-exceptions.cs) | `OnInnerException<T>()` and `OrInner<T>()` look only at the first failure in an `AggregateException` | match any of them, as their documentation says |
 | [ready-before-actors](wolverine/ready-before-actors.cs) 🐘 | The health checks say Healthy after 0.1 s, and a sharded actor takes its first message after 14.5 s ([wolverine#7027](https://github.com/JasperFx/wolverine/issues/7027)) | not be ready before that |
 | [validate-after-commit](wolverine/validate-after-commit.cs) 🐘 | On an event-sourced saga or actor, an instance `Validate` runs after the events are saved. On the message that starts one, it is called on null ([wolverine#7022](https://github.com/JasperFx/wolverine/issues/7022)) | run before the handler |
-| [finally-drops-messages](wolverine/finally-drops-messages.cs) | The messages that a middleware's `Before` returns are dropped when it also has a `Finally` | send them |
-| [location-on-conflict](wolverine/location-on-conflict.cs) 🐘 | When `OnCommitFailed` answers 409, the answer keeps the `Location` of a thing that was not saved, with `CreationResponse` and `AcceptResponse` | leave it out |
-| [then-handled](wolverine/then-handled.cs) | For an invoked message, Bobcat's `ThenHandled<T>()` passes though the handler threw, and `ThenHandled<T>(service)` fails though it worked | tell the two apart |
+| [finally-drops-messages](wolverine/finally-drops-messages.cs) | The messages that a middleware's `Before` returns are dropped when it also has a `Finally` ([wolverine#7032](https://github.com/JasperFx/wolverine/issues/7032)) | send them |
+| [location-on-conflict](wolverine/location-on-conflict.cs) 🐘 | When `OnCommitFailed` answers 409, the answer keeps the `Location` of a thing that was not saved, with `CreationResponse` and `AcceptResponse` ([wolverine#7035](https://github.com/JasperFx/wolverine/issues/7035)) | leave it out |
+| [then-handled](wolverine/then-handled.cs) | For an invoked message, Bobcat's `ThenHandled<T>()` passes though the handler threw, and `ThenHandled<T>(service)` fails though it worked ([wolverine#7033](https://github.com/JasperFx/wolverine/issues/7033)) | tell the two apart |
 | [scheduled-delay](wolverine/scheduled-delay.cs) | `ThenMessageScheduled<T>(delay)` passes for a delay that is not the one it names | fail |
 | [tracked-call-clock](wolverine/tracked-call-clock.cs) | A tracked session misses what an invoked message caused when the application's clock is ahead, so "nothing else happened" passes | see it |
 | [expected-items-step-text](wolverine/expected-items-step-text.cs) | `ThenMatches` with `Expect.Exactly` names its step "the ExpectedItems matches" | name the items |
 | [scaffold-on-an-actor](wolverine/scaffold-on-an-actor.cs) | `scaffold` writes a `[WriteModel]` endpoint for a slice on an actor, which appends past the actor's mailbox ([wolverine#7024](https://github.com/JasperFx/wolverine/issues/7024)) | write a handler on the actor, or warn |
 | [event-model-says-publishes](wolverine/event-model-says-publishes.cs) | The Event Model lists the event that an actor appends as a published message too ([wolverine#7025](https://github.com/JasperFx/wolverine/issues/7025)) | list it as emitted |
-| [help-scaffold](wolverine/help-scaffold.cs) | `help scaffold` stops with an exception | print the help |
+| [help-scaffold](wolverine/help-scaffold.cs) | `help scaffold` stops with an exception ([wolverine#7034](https://github.com/JasperFx/wolverine/issues/7034)) | print the help |
 
 ### With contracts from a .proto file
 
@@ -93,7 +93,7 @@ All five are about `critterstack import-event-model`. Their boards are in [`bobc
 
 | Program | Today | It should |
 |---|---|---|
-| [declared-fields-lost](bobcat/declared-fields-lost.cs) | An example in an earlier slice overrides the fields that a later slice declares: the identity is lost and the type is guessed | use the declaration |
+| [declared-fields-lost](bobcat/declared-fields-lost.cs) | An example in an earlier slice overrides the fields that a later slice declares: the identity is lost and the type is guessed ([bobcat#1021](https://github.com/JasperFx/bobcat/issues/1021)) | use the declaration |
 | [empty-example-dropped](bobcat/empty-example-dropped.cs) | An example value that is empty is left out | keep it, or say so |
 | [nothing-recorded](bobcat/nothing-recorded.cs) | A spec that expects nothing to be recorded is written without an outcome | write what it expects, or say so |
 | [new-spec-left-out](bobcat/new-spec-left-out.cs) | A second import leaves out a new spec of a slice that was there before, and counts it | add it, or say so |
