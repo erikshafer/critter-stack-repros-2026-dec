@@ -1,10 +1,10 @@
 # Critter Stack repros
 
-**TL;DR:** 38 small programs, each of which shows one fault or gap in Wolverine, Marten, JasperFx, Bobcat or CritterWatch. They turned up while building [CritterCabs](https://github.com/erikshafer/CritterCabs), a reference project for the Critter Stack.
+**TL;DR:** 39 small programs, each of which shows one fault or gap in Wolverine, Marten, JasperFx, Bobcat or CritterWatch. They turned up while building [CritterCabs](https://github.com/erikshafer/CritterCabs), a reference project for the Critter Stack.
 
 - **A program ends with 1 while its fault is there, and with 0 once it is fixed.** So it can be run again on each new release.
 - **Each has a comparison beside the fault**: the same thing without its cause, which works today. If a comparison fails, the program ends with 2: then the repro is broken, and says nothing about the fault.
-- **Last run on 2026-12-27**: on the newest releases, 36 show their fault and the two for JasperFx are fixed. On Wolverine's main branch, at [`30b5b4b`](https://github.com/JasperFx/wolverine/commit/30b5b4b), 17 of its 27 are fixed as well. Those have a ✅ below, and should be fixed in the release after 7.4.3. The one for Marten shows its fault on Marten's master too, at [`7276813`](https://github.com/JasperFx/marten/commit/7276813).
+- **Last run on 2026-12-27**: on the newest releases, 37 show their fault and the two for JasperFx are fixed. On Wolverine's main branch, at [`30b5b4b`](https://github.com/JasperFx/wolverine/commit/30b5b4b), 17 of its 28 are fixed as well. Those have a ✅ below, and should be fixed in the release after 7.4.3. `frozen-leader` was added on 2026-12-28 and shows its fault on a later main, [`b500acc`](https://github.com/JasperFx/wolverine/commit/b500acc). The one for Marten shows its fault on Marten's master too, at [`7276813`](https://github.com/JasperFx/marten/commit/7276813).
 
 Some of these have no issue yet. When one gets an issue, its row links it.
 
@@ -13,6 +13,7 @@ Some of these have no issue yet. When one gets an issue, its row links it.
 - The .NET 11 SDK (`global.json` asks for 11.0.100 or a later 11.0 feature band).
 - Docker, running, for those marked with a database (🐘). Each starts and removes its own PostgreSQL 19 with Testcontainers.
 - Chrome, for `critterwatch/killed-node` alone.
+- Linux or macOS, for `wolverine/frozen-leader` alone. It freezes a process with `kill -STOP`.
 
 ## Running it
 
@@ -53,6 +54,7 @@ dotnet run run.cs -- two-reminders --wolverine 7.5.0-mine
 | [two-reminders](wolverine/two-reminders.cs) 🐘 ✅ | An actor's handler that changes two reminders always fails on Marten, with PostgreSQL's 42601 ([wolverine#7017](https://github.com/JasperFx/wolverine/issues/7017)) | save both |
 | [overtaken-messages](wolverine/overtaken-messages.cs) 🐘 ✅ | After a slot moves to another node, new messages are handled before those that wait in its queue: 567 of 1,501 out of order ([wolverine#7020](https://github.com/JasperFx/wolverine/issues/7020)) | keep a group's order |
 | [ejected-while-draining](wolverine/ejected-while-draining.cs) 🐘 ✅ | A node that stops cleanly is ejected as stale while a handler still drains, and another node runs the same message beside it ([wolverine#7021](https://github.com/JasperFx/wolverine/issues/7021)) | run it once |
+| [frozen-leader](wolverine/frozen-leader.cs) 🐘 | The leader's process stands still without ending, so PostgreSQL keeps its leadership lock. No other node can lead: its actors, and those of a node that dies meanwhile, wait until it goes on or ends | let another node lead, as when a leader is killed, or at least warn that no node leads |
 | [cascaded-message-discarded](wolverine/cascaded-message-discarded.cs) 🐘 | PostgreSQL is away for some seconds as a handler ends: the message it returned is dropped, and the one that caused it is marked Handled. This is Wolverine's documented default, so it has no issue | nothing: `opts.Durability.PersistOutgoingMessagesBeforeCompletion = true` keeps a dead letter |
 | [actor-retry-shadows](wolverine/actor-retry-shadows.cs) 🐘 ✅ | An actor's built-in single retry comes before the application's own rule for `ConcurrencyException`, so a second conflict is a dead letter ([wolverine#7023](https://github.com/JasperFx/wolverine/issues/7023)) | go on to the application's rule |
 | [inner-exceptions](wolverine/inner-exceptions.cs) | `OnInnerException<T>()` and `OrInner<T>()` look only at the first failure in an `AggregateException` | match any of them, as their documentation says |
